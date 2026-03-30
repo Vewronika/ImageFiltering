@@ -29,7 +29,20 @@
                 <MenuItem Header="Emboss" Click="Emboss_Click"/>
                 <MenuItem Header="Median" Click="Median_Click"/>
                 <Separator/>
+                <MenuItem Header="Greyscale" Click="Greyscale_Click"/>
+                <Separator/>
                 <MenuItem Header="Save filter" Click="SaveFilter_Click"/>
+            </MenuItem>
+
+            <MenuItem Header="Dithering">
+                <MenuItem Header="Ordered dithering">
+                    <MenuItem Header="2×2 Bayer" Click="OrderedDither_Click" Tag="2"/>
+                    <MenuItem Header="3×3 Bayer" Click="OrderedDither_Click" Tag="3"/>
+                    <MenuItem Header="4×4 Bayer" Click="OrderedDither_Click" Tag="4"/>
+                    <MenuItem Header="6×6 Bayer" Click="OrderedDither_Click" Tag="6"/>
+                </MenuItem>
+                <MenuItem Header="Popularity algoritm" Click="Popularity_Click"/>
+                <MenuItem Header="Manual Color Quantization" Click="MCQ_Click"/>
             </MenuItem>
 
         </Menu>
@@ -57,7 +70,7 @@
                     <TextBlock Text="Filtered Image"
                                HorizontalAlignment="Center"
                                FontWeight="Bold"/>
-                    <Image Name="FilteredImage"
+                    <Image Name="FilteredImage" 
                            Stretch="Uniform"/>
                 </StackPanel>
             </Border>
@@ -79,12 +92,31 @@
                     </Border>
 
                     <TextBox Name="FilterNameBox" Width="150" Margin="0,8,0,4"/>
+                    <Button Content="Apply Filter" Click="ApplyFilter_Click" Width="150" Margin="0,0,0,4"/>
                     <Button Content="Save Filter" Click="SaveFilter_Click" Width="150" Margin="0,0,0,4"/>
                     <ComboBox Name="SavedFiltersList" Width="150" Margin="0,0,0,4"/>
+
+
+                    <TextBlock Text="Shades per channel (k):"/>
+                    <TextBox Name="ShadesInputBox" Width="150" Text="4" TextAlignment="Center"
+         PreviewTextInput="NumberOnly_PreviewTextInput" Margin="0,2,0,8"/>
+
+                    <TextBlock Text="Popularity – num colors:"/>
+                    <TextBox Name="PopularityInputBox" Width="150" Text="16" TextAlignment="Center"
+         PreviewTextInput="NumberOnly_PreviewTextInput" Margin="0,2,0,8"/>
+
+                    <CheckBox Name="GreyscaleBox" Content="greyscale"/>
+
+                    <TextBlock Text="MCQ – num colors:"/>
+                    <TextBox Name="MCQInputBox" Width="150" Text="3" TextAlignment="Center"
+         PreviewTextInput="NumberOnly_PreviewTextInput" Margin="0,2,0,8"/>
 
                 </StackPanel>
 
             </Border>
+
+
+
 
 
         </Grid>

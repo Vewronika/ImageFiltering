@@ -21,6 +21,16 @@ namespace ImageFilteringApp
     {
         WriteableBitmap originalImage;
         WriteableBitmap currentImage;
+        WriteableBitmap temporaryImage;
+
+
+        int width;
+        int height;
+
+        int stride;
+
+        byte[] pixels;
+
 
 
         Dictionary<string, byte[]> filters;
@@ -125,6 +135,16 @@ namespace ImageFilteringApp
                 OriginalImage.Source = originalImage;
                 FilteredImage.Source = currentImage;
             }
+
+
+            width = currentImage.PixelWidth;
+            height = currentImage.PixelHeight;
+
+            stride = width * 4;
+
+            pixels = new byte[height * stride];
+
+            currentImage.CopyPixels(pixels, stride, 0);
         }
 
         private void SaveImage_Click(object sender, RoutedEventArgs e)
@@ -159,16 +179,7 @@ namespace ImageFilteringApp
 
 
             GraphFilter("invert");
-            
 
-            int width = currentImage.PixelWidth;
-            int height = currentImage.PixelHeight;
-
-            int stride = width * 4;
-
-            byte[] pixels = new byte[height * stride];
-
-            currentImage.CopyPixels(pixels, stride, 0);
 
             for (int y = 0; y < height; y++)
             {
@@ -176,9 +187,9 @@ namespace ImageFilteringApp
                 {
                     int index = y * stride + x * 4;
 
-                    pixels[index] = (byte)(255 - pixels[index]);
-                    pixels[index + 1] = (byte)(255 - pixels[index + 1]);
-                    pixels[index + 2] = (byte)(255 - pixels[index + 2]);
+                    pixels[index] = (byte)(255 - pixels[index]); //B 
+                    pixels[index + 1] = (byte)(255 - pixels[index + 1]); //g
+                    pixels[index + 2] = (byte)(255 - pixels[index + 2]); //r
                 }
             }
 
@@ -195,12 +206,6 @@ namespace ImageFilteringApp
 
             GraphFilter("brightness");
 
-            int width = currentImage.PixelWidth;
-            int height = currentImage.PixelHeight;
-            int stride = width * 4;
-
-            byte[] pixels = new byte[height * stride];
-            currentImage.CopyPixels(pixels, stride, 0);
 
             for (int i = 0; i < pixels.Length; i += 4)
             {
@@ -229,12 +234,7 @@ namespace ImageFilteringApp
             GraphFilter("contrast");
 
 
-            int width = currentImage.PixelWidth;
-            int height = currentImage.PixelHeight;
-            int stride = width * 4;
 
-            byte[] pixels = new byte[height * stride];
-            currentImage.CopyPixels(pixels, stride, 0);
 
             for (int i = 0; i < pixels.Length; i += 4)
             {
@@ -256,12 +256,6 @@ namespace ImageFilteringApp
             if (currentImage == null) { return; }
 
 
-            int width = currentImage.PixelWidth;
-            int height = currentImage.PixelHeight;
-            int stride = width * 4;
-
-            byte[] pixels = new byte[height * stride];
-            currentImage.CopyPixels(pixels, stride, 0);
 
             for (int i = 0; i < pixels.Length; i += 4)
             {
@@ -296,14 +290,7 @@ namespace ImageFilteringApp
             DrawIdentityGraph();
 
 
-            int width = currentImage.PixelWidth;
-            int height = currentImage.PixelHeight;
-            int stride = width * 4;
-
-            byte[] pixels = new byte[height * stride];
             byte[] resultPixels = new byte[height * stride];
-
-            currentImage.CopyPixels(pixels, stride, 0);
 
 
 
@@ -548,9 +535,9 @@ namespace ImageFilteringApp
 
             byte[] lut = BuildTable(controlPoints);
 
-            currentImage = CreateFilter(currentImage, lut);
+            temporaryImage = CreateFilter(currentImage, lut);
 
-            FilteredImage.Source = currentImage;
+            FilteredImage.Source = temporaryImage;
         }
 
 
@@ -804,7 +791,18 @@ namespace ImageFilteringApp
             }
         }
 
+        private void ApplyFilter_Click(object sender, RoutedEventArgs e)
+        {
+            if (currentImage == null) return;
+            if (controlPoints.Count < 2) return;
 
-        
+            byte[] lut = BuildTable(controlPoints);
+
+            currentImage = CreateFilter(currentImage, lut);
+
+            FilteredImage.Source = currentImage;
+        }
+
+
     }
 }
